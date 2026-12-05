@@ -86,6 +86,8 @@ Se agregan al final del comando que corre la aplicación.
 | Archivo | Para qué sirve |
 |---|---|
 | `yankenpo.py` | El juego. |
+| `correr.bat` | Abre el experimento con doble clic en Windows. |
+| `probar_camara.bat` | Prueba las cámaras y dice cuál usar si la imagen sale negra o borrosa. |
 | `requirements.txt` | Las herramientas que se instalan (MediaPipe y, con ella, OpenCV). |
 | `models/hand_landmarker.task` | El modelo de Google que ubica los 21 puntos de la mano. |
 | `index.html` | La página de la clase. |
