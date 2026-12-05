@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Guía de laboratorios · Yan ken po contra la computadora</title>
+<style>
+  :root { --fondo:#fbfaf7; --texto:#1f2328; --suave:#5b6470; --linea:#cfcbc0; --acento:#0b6e4f; --acento-claro:#e3f3ec; --codigo:#f1efe9; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--fondo); color:var(--texto); font:17px/1.6 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+  main { max-width:800px; margin:0 auto; padding:0 20px 80px; }
+  .logos { display:block; width:330px; max-width:70%; margin:28px 0 8px auto; }
+  h1 { font-size:2rem; line-height:1.2; margin:12px 0 8px; }
+  h2 { font-size:1.4rem; margin:48px 0 4px; padding-top:18px; border-top:2px solid var(--linea); }
+  h3 { font-size:1.05rem; margin:22px 0 6px; color:var(--acento); }
+  p.entrada { font-size:1.1rem; color:var(--suave); margin:0 0 16px; }
+  p.meta { color:var(--suave); margin:0 0 12px; font-size:0.95rem; }
+  a { color:var(--acento); }
+  .botones { display:flex; flex-wrap:wrap; gap:10px; margin:16px 0; }
+  a.boton { display:inline-block; background:var(--acento); color:#fff; text-decoration:none; font-weight:600; padding:10px 18px; border-radius:10px; }
+  a.boton.claro { background:var(--acento-claro); color:var(--acento); }
+  code { background:var(--codigo); padding:2px 6px; border-radius:4px; font-size:0.9em; }
+  kbd { border:1px solid #bbb; border-bottom-width:2px; border-radius:4px; padding:0 6px; font:0.85em ui-monospace, Consolas, monospace; background:#fff; }
+  ol, ul { padding-left:1.5em; } li { margin:4px 0; }
+  table { border-collapse:collapse; width:100%; margin:12px 0; font-size:0.95rem; }
+  th, td { text-align:left; padding:7px 10px; border:1px solid var(--linea); vertical-align:top; }
+  th { background:var(--codigo); font-weight:600; }
+  table.registro td { height:2.2em; }
+  .indice a { display:block; padding:3px 0; }
+  footer { margin-top:56px; color:var(--suave); font-size:0.9rem; border-top:1px solid var(--linea); padding-top:14px; }
+  @page { size:A4; margin:16mm 15mm; }
+  @media print {
+    body { background:#fff; font-size:11.5pt; }
+    main { max-width:none; padding:0; }
+    .botones { display:none; }
+    section.lab { break-before:page; }
+    h2 { margin-top:0; border-top:none; padding-top:0; }
+    h3, tr { break-inside:avoid; } h3 { break-after:avoid; }
+    a { color:inherit; text-decoration:none; }
+  }
+</style>
+</head>
+<body>
+<main>
+<img class="logos" src="slides/plantilla-logos.png" alt="Logos de la Universidad Nacional de Ingeniería, CAFED y Gobierno Regional del Callao">
+<header>
+  <h1>Guía de laboratorios · Yan ken po contra la computadora</h1>
+  <p class="entrada">La guía lleva paso a paso por 4 laboratorios con el juego de piedra, papel o tijera contra la computadora.</p>
+  <div class="botones">
+    <a class="boton" href="guia-laboratorios.pdf">Descargar en PDF</a>
+    <a class="boton claro" href="./">Volver a la clase</a>
+    <a class="boton claro" href="slides/">Diapositivas</a>
+  </div>
+</header>
+
+<section>
+  <h2>Cómo usar esta guía</h2>
+  <ul>
+    <li>Cada laboratorio tiene cinco partes: <strong>Objetivo</strong>, <strong>Qué se usa</strong>, <strong>Pasos</strong>, <strong>Prueba</strong> y <strong>Si algo falla</strong>.</li>
+    <li>Los pasos se hacen en orden. Cada paso es una acción.</li>
+    <li>Los nombres de botones, teclas y textos de la pantalla aparecen en negrita o en recuadro, tal como se ven.</li>
+    <li>La explicación de cómo funciona la aplicación está en <a href="https://ollerenac-uni.github.io/yan-ken-po/">la clase</a> y en las <a href="https://ollerenac-uni.github.io/yan-ken-po/slides/">diapositivas</a>.</li>
+    <li>Las tablas de cada <strong>Prueba</strong> son para llenar a mano. Conviene imprimir la guía o descargarla en PDF.</li>
+  </ul>
+
+  <h3>Antes de empezar</h3>
+  <ol>
+    <li>Preparar la computadora, una sola vez, con el <a href="https://ollerenac-uni.github.io/vision-por-computadora/">preparador</a>.</li>
+    <li>Descargar el <a href="https://github.com/ollerenac-uni/yan-ken-po/archive/refs/heads/main.zip">ZIP del experimento</a> y extraerlo en el Escritorio.</li>
+    <li>Revisar que la cámara y el sonido de la computadora funcionen.</li>
+  </ol>
+
+  <h3>Los laboratorios</h3>
+  <div class="indice"><a href="#lab1">Laboratorio 1 · Leer las jugadas</a><a href="#lab2">Laboratorio 2 · Diez rondas</a><a href="#lab3">Laboratorio 3 · ¿De verdad elige al azar?</a><a href="#lab4">Laboratorio 4 · Cambiar el programa</a></div>
+</section>
+
+<section class="lab" id="lab1">
+  <h2>Laboratorio 1 · Leer las jugadas</h2>
+  <p class="meta">Tiempo aproximado: 15 minutos</p>
+  <p><strong>Objetivo:</strong> comprobar que la aplicación reconoce piedra, papel y tijera, y ver qué hace con otras formas.</p>
+  <h3>Qué se usa</h3>
+  <ul><li>Computadora con Windows ya preparada con el <a href="https://ollerenac-uni.github.io/vision-por-computadora/">preparador</a> (paso 0).</li><li>Carpeta del experimento, extraída del ZIP.</li></ul>
+  <h3>Pasos</h3>
+  <ol><li>Abrir la carpeta del experimento.</li><li>Doble clic en <code>correr.bat</code>.</li><li>Ubicar el texto <strong>Veo:</strong>, abajo a la izquierda. Muestra la jugada que está reconociendo.</li><li>Mostrar la mano abierta. Debe decir <em>papel</em>. No mostrar el puño todavía, para que no empiece la ronda.</li><li>Mostrar tijera: índice y medio levantados, los otros dos doblados.</li><li>Mostrar el puño un instante (menos de medio segundo) y abrir la mano. Debe alcanzar a decir <em>piedra</em>.</li><li>Probar formas que no son jugadas y anotar qué dice <strong>Veo:</strong><ol type="a"><li>solo el índice levantado;</li><li>tres dedos levantados;</li><li>solo el meñique levantado.</li></ol></li><li>Repetir cada jugada cinco veces y anotar cuántas reconoció.</li></ol>
+  <h3>Prueba</h3>
+  <p>Llenar la tabla. El laboratorio está logrado con 4 de 5 o más en cada jugada.</p><table class="registro"><tr><th>Forma de la mano</th><th>Lo que dijo «Veo:»</th><th>Aciertos de 5</th></tr><tr><td>Piedra (puño)</td><td></td><td></td></tr><tr><td>Papel (mano abierta)</td><td></td><td></td></tr><tr><td>Tijera</td><td></td><td></td></tr><tr><td>Solo el índice</td><td></td><td>no aplica</td></tr><tr><td>Tres dedos</td><td></td><td>no aplica</td></tr><tr><td>Solo el meñique</td><td></td><td>no aplica</td></tr></table>
+  <h3>Si algo falla</h3>
+  <table><tr><th>Lo que pasa</th><th>Qué hacer</th></tr><tr><td>Dice «No se pudo abrir la cámara»</td><td>Cerrar Zoom, Meet o Teams. Con dos cámaras, abrir la terminal y escribir <code>correr --camera 1</code>.</td></tr><tr><td>Empieza la cuenta sin querer</td><td>El puño se mantuvo más de medio segundo. No pasa nada: esperar a que termine la ronda.</td></tr><tr><td>Tijera se lee como papel</td><td>Doblar bien el anular y el meñique, y acercar la mano a la cámara.</td></tr><tr><td>«Veo:» muestra un guion</td><td>No hay mano en la imagen o la forma no es ninguna de las tres jugadas.</td></tr></table>
+</section>
+<section class="lab" id="lab2">
+  <h2>Laboratorio 2 · Diez rondas</h2>
+  <p class="meta">Tiempo aproximado: 20 minutos</p>
+  <p><strong>Objetivo:</strong> jugar diez rondas completas y registrar los resultados.</p>
+  <h3>Qué se usa</h3>
+  <ul><li>Computadora con Windows ya preparada con el <a href="https://ollerenac-uni.github.io/vision-por-computadora/">preparador</a> (paso 0).</li><li>La aplicación abierta.</li><li>Parlantes o audífonos.</li></ul>
+  <h3>Pasos</h3>
+  <ol><li>Abrir la aplicación con <code>correr.bat</code>.</li><li>Mostrar el puño y mantenerlo hasta que empiece la cuenta.</li><li>Seguir las palabras de la pantalla: <strong>YAN</strong>, <strong>KEN</strong>, <strong>PO</strong>.</li><li>En PO, sacar la jugada y mantenerla quieta un momento.</li><li>Escuchar el resultado y anotarlo en la tabla.</li><li>Repetir hasta completar diez rondas.</li><li>Comparar el marcador de la pantalla con la tabla.</li></ol>
+  <h3>Prueba</h3>
+  <p>Llenar la tabla. El laboratorio está logrado si el marcador de la pantalla coincide con la tabla.</p><table class="registro"><tr><th>Ronda</th><th>Yo saqué</th><th>La computadora sacó</th><th>Resultado</th></tr><tr><td>1</td><td></td><td></td><td></td></tr><tr><td>2</td><td></td><td></td><td></td></tr><tr><td>3</td><td></td><td></td><td></td></tr><tr><td>4</td><td></td><td></td><td></td></tr><tr><td>5</td><td></td><td></td><td></td></tr><tr><td>6</td><td></td><td></td><td></td></tr><tr><td>7</td><td></td><td></td><td></td></tr><tr><td>8</td><td></td><td></td><td></td></tr><tr><td>9</td><td></td><td></td><td></td></tr><tr><td>10</td><td></td><td></td><td></td></tr></table><p>Gané: ____ &nbsp; Ganó la computadora: ____ &nbsp; Empates: ____</p>
+  <h3>Si algo falla</h3>
+  <table><tr><th>Lo que pasa</th><th>Qué hacer</th></tr><tr><td>Dice «No vi tu jugada»</td><td>La mano salió de la imagen o no era una de las tres formas. Mantener la jugada quieta un momento después de PO.</td></tr><tr><td>La voz dice «po» después de que la pantalla lo muestra</td><td>En Windows la voz puede llegar tarde. Guiarse siempre por la pantalla.</td></tr><tr><td>No empieza la ronda</td><td>Mirar «Veo:»: debe decir piedra durante medio segundo. Cerrar bien la mano.</td></tr></table>
+</section>
+<section class="lab" id="lab3">
+  <h2>Laboratorio 3 · ¿De verdad elige al azar?</h2>
+  <p class="meta">Tiempo aproximado: 20 minutos</p>
+  <p><strong>Objetivo:</strong> comprobar con datos que la computadora elige sin ver la jugada del participante.</p>
+  <h3>Qué se usa</h3>
+  <ul><li>Computadora con Windows ya preparada con el <a href="https://ollerenac-uni.github.io/vision-por-computadora/">preparador</a> (paso 0).</li><li>La aplicación abierta.</li><li>Los resultados de todo el salón, para sumarlos.</li></ul>
+  <h3>Pasos</h3>
+  <ol><li>Abrir la aplicación con <code>correr.bat</code>.</li><li>Jugar quince rondas sacando <strong>siempre piedra</strong>.</li><li>Anotar en cada ronda solo lo que sacó la computadora.</li><li>Contar cuántas veces sacó cada jugada.</li><li>Sumar los conteos de todo el salón en la pizarra.</li></ol>
+  <h3>Prueba</h3>
+  <p>Llenar la tabla.</p><table class="registro"><tr><th>La computadora sacó</th><th>Mis 15 rondas</th><th>Todo el salón</th></tr><tr><td>Piedra</td><td></td><td></td></tr><tr><td>Papel</td><td></td><td></td></tr><tr><td>Tijera</td><td></td><td></td></tr></table><p><strong>Para conversar:</strong> si la computadora hiciera trampa, ¿qué sacaría siempre contra la piedra? ¿Los números del salón se parecen más a un tercio para cada una que los de una sola persona? ¿Por qué?</p>
+  <h3>Si algo falla</h3>
+  <table><tr><th>Lo que pasa</th><th>Qué hacer</th></tr><tr><td>Una jugada salió muchas más veces que las otras</td><td>Con solo quince rondas es normal. Por eso se suman los resultados de todo el salón.</td></tr><tr><td>Aburre sacar siempre piedra</td><td>Turnarse con un compañero cada cinco rondas.</td></tr></table>
+</section>
+<section class="lab" id="lab4">
+  <h2>Laboratorio 4 · Cambiar el programa</h2>
+  <p class="meta">Tiempo aproximado: 25 minutos</p>
+  <p><strong>Objetivo:</strong> modificar los tiempos y las frases del juego y, como reto, hacer que la computadora haga trampa.</p>
+  <h3>Qué se usa</h3>
+  <ul><li>Computadora con Windows ya preparada con el <a href="https://ollerenac-uni.github.io/vision-por-computadora/">preparador</a> (paso 0).</li><li>Bloc de notas de Windows.</li><li>El archivo <code>yankenpo.py</code> de la carpeta del experimento.</li></ul>
+  <h3>Pasos</h3>
+  <ol><li>Clic derecho sobre <code>yankenpo.py</code> → <strong>Abrir con</strong> → <strong>Bloc de notas</strong>.</li><li>Buscar la línea <code>RESULT_SECONDS = 3.5</code> y cambiar el número a <code>1.5</code>. El resultado se mostrará menos tiempo.</li><li>Buscar <code>"ganaste"</code> y <code>"gané yo"</code> y cambiarlas por frases propias, sin borrar las comillas.</li><li>Guardar con <kbd>Ctrl</kbd> + <kbd>G</kbd> y cerrar el Bloc de notas.</li><li>Doble clic en <code>correr.bat</code> y jugar tres rondas para ver los cambios.</li><li>Reto, la trampa: abrir de nuevo <code>yankenpo.py</code> y hacer este cambio.<ol type="a"><li>Buscar la línea que empieza con <code>self.player = Counter(</code>.</li><li>Debajo de ella, agregar una línea nueva con los mismos espacios al inicio: <code>self.computer = BEATS[BEATS[self.player]]</code></li><li>Guardar y jugar cinco rondas.</li></ol></li></ol>
+  <h3>Prueba</h3>
+  <p>Llenar la tabla.</p><table class="registro"><tr><th>Cambio</th><th>¿Funcionó?</th><th>Lo que noté</th></tr><tr><td>Resultado más corto</td><td></td><td></td></tr><tr><td>Frases nuevas</td><td></td><td></td></tr><tr><td>La trampa</td><td></td><td></td></tr></table><p><strong>Para conversar:</strong> con la trampa, la computadora elige después de ver la mano y gana siempre. ¿Cómo podría una persona darse cuenta de que un programa hace trampa, sin leer su código?</p>
+  <h3>Si algo falla</h3>
+  <table><tr><th>Lo que pasa</th><th>Qué hacer</th></tr><tr><td>Al abrir, la ventana negra aparece y se cierra, o muestra un error</td><td>Se borró una comilla, una coma o un corchete al editar. Volver a extraer el ZIP para recuperar el archivo original y repetir el cambio con cuidado.</td></tr><tr><td>Con la trampa aparece un error al terminar la ronda</td><td>La línea nueva no tiene los mismos espacios al inicio que la línea de arriba. Deben quedar alineadas.</td></tr><tr><td>Quiero volver al juego justo</td><td>Borrar la línea agregada, o volver a extraer el ZIP.</td></tr></table>
+</section>
+
+<section class="lab">
+  <h2>Preguntas de cierre</h2>
+  <p>Para conversar con todo el salón al terminar los laboratorios.</p>
+  <ol><li>¿Qué hace el modelo y qué hacen nuestras reglas en este juego?</li><li>¿Por qué importa el momento en que la computadora elige su jugada?</li><li>Las personas no elegimos al azar. ¿Cómo podría un programa aprovechar eso para ganar más?</li></ol>
+</section>
+
+<footer>
+  <p>Guía de laboratorios de <a href="https://ollerenac-uni.github.io/yan-ken-po/">Yan ken po contra la computadora</a>. Parte de los experimentos de <a href="https://ollerenac-uni.github.io/vision-por-computadora/">visión por computadora con la cámara</a>.</p>
+</footer>
+</main>
+</body>
+</html>

@@ -4,6 +4,7 @@ Piedra, papel o tijera contra la computadora, usando solo la cámara. Muestras e
 
 - Clase paso a paso: https://ollerenac-uni.github.io/yan-ken-po/
 - Diapositivas: https://ollerenac-uni.github.io/yan-ken-po/slides/
+- Guía de laboratorios: https://ollerenac-uni.github.io/yan-ken-po/guia.html ([PDF](https://ollerenac-uni.github.io/yan-ken-po/guia-laboratorios.pdf))
 
 ## Atajo en Windows
 
