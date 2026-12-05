@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Yan ken po contra la computadora</title>
+<meta name="description" content="Clase para principiantes: piedra, papel o tijera contra la computadora usando la cámara y MediaPipe.">
+<style>
+  :root {
+    --fondo: #fbfaf7; --texto: #1f2328; --suave: #5b6470; --linea: #dedbd3;
+    --acento: #0b6e4f; --acento-claro: #e3f3ec; --codigo: #f1efe9; --aviso: #fff4d6;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; background: var(--fondo); color: var(--texto);
+    font: 18px/1.65 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  }
+  main { max-width: 760px; margin: 0 auto; padding: 0 20px 80px; }
+  header { padding: 56px 0 8px; }
+  h1 { font-size: 2.2rem; line-height: 1.2; margin: 0 0 12px; }
+  h2 { font-size: 1.5rem; margin: 56px 0 12px; padding-top: 20px; border-top: 2px solid var(--linea); }
+  h3 { font-size: 1.1rem; margin: 28px 0 6px; }
+  p.entrada { font-size: 1.15rem; color: var(--suave); margin: 0 0 20px; }
+  a { color: var(--acento); }
+  nav { display: flex; flex-wrap: wrap; gap: 8px; margin: 20px 0 0; }
+  nav a {
+    text-decoration: none; background: var(--acento-claro); padding: 6px 14px;
+    border-radius: 999px; font-size: 0.95rem;
+  }
+  a.boton {
+    display: inline-block; background: var(--acento); color: #fff; text-decoration: none;
+    font-weight: 600; padding: 12px 22px; border-radius: 10px;
+  }
+  a.boton:hover, a.boton:focus { background: #095a41; }
+  code { background: var(--codigo); padding: 2px 6px; border-radius: 4px; font-size: 0.9em; }
+  pre {
+    background: #1f2328; color: #f3f1ea; padding: 14px 16px; border-radius: 8px;
+    overflow-x: auto; font-size: 0.92rem; line-height: 1.5; margin: 10px 0 16px;
+  }
+  pre code { background: none; padding: 0; color: inherit; font-size: inherit; }
+  .pasos { display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 20px 0; padding: 0; list-style: none; }
+  .pasos li { background: #fff; border: 1px solid var(--linea); border-radius: 10px; padding: 14px 12px; font-size: 0.95rem; line-height: 1.4; }
+  .pasos b { display: block; color: var(--acento); margin-bottom: 4px; }
+  ol.guia { padding-left: 0; list-style: none; counter-reset: paso; }
+  ol.guia > li { counter-increment: paso; position: relative; padding: 0 0 8px 52px; margin-bottom: 18px; }
+  ol.guia > li::before {
+    content: counter(paso); position: absolute; left: 0; top: 0; width: 36px; height: 36px;
+    border-radius: 50%; background: var(--acento); color: #fff; font-weight: 700;
+    display: flex; align-items: center; justify-content: center;
+  }
+  ol.guia > li > strong:first-child { display: block; font-size: 1.08rem; }
+  .aviso { background: var(--aviso); border-left: 4px solid #d9a400; padding: 12px 16px; border-radius: 6px; margin: 16px 0; }
+  .figura { display: flex; gap: 24px; align-items: center; flex-wrap: wrap; margin: 20px 0; }
+  .figura svg { flex: 0 0 260px; max-width: 100%; background: #fff; border: 1px solid var(--linea); border-radius: 10px; }
+  .figura div { flex: 1 1 280px; }
+  table { border-collapse: collapse; width: 100%; margin: 12px 0; font-size: 0.95rem; }
+  th, td { text-align: left; padding: 8px 10px; border-bottom: 1px solid var(--linea); vertical-align: top; }
+  th { color: var(--suave); font-weight: 600; }
+  .tarjetas { display: grid; grid-template-columns: repeat(2, 1fr); gap: 12px; margin: 16px 0; }
+  .tarjetas div { background: #fff; border: 1px solid var(--linea); border-radius: 10px; padding: 14px 16px; font-size: 0.97rem; line-height: 1.5; }
+  .tarjetas b { display: block; margin-bottom: 2px; }
+  footer { margin-top: 64px; color: var(--suave); font-size: 0.9rem; border-top: 1px solid var(--linea); padding-top: 16px; }
+  @media (max-width: 640px) {
+    body { font-size: 17px; }
+    .pasos { grid-template-columns: repeat(2, 1fr); }
+    .tarjetas { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+<main>
+
+<header>
+  <h1>Yan ken po contra la computadora</h1>
+  <p class="entrada">Juega piedra, papel o tijera contra la computadora usando solo la cámara. En esta clase vas a entender cómo funciona, instalarlo en Windows y jugarlo.</p>
+  <p><a class="boton" href="slides/" target="_blank" rel="noopener">Ver las diapositivas de la clase</a></p>
+  <nav>
+    <a href="#como-funciona">Cómo funciona</a>
+    <a href="#instalar">Instalar en Windows</a>
+    <a href="#correr">Cómo jugar</a>
+    <a href="#aplicaciones">Qué más se puede hacer</a>
+  </nav>
+</header>
+
+<section id="que-hace">
+  <h2>Qué hace la aplicación</h2>
+  <p>Muestras el puño frente a la cámara y la computadora dice <em>«yan, ken, po»</em>. En «po» sacas tu jugada con la mano. La computadora ve qué sacaste, dice qué sacó ella y quién ganó, y lleva el marcador.</p>
+  <p>La computadora elige su jugada al azar <strong>antes</strong> de ver tu mano, así que no hace trampa.</p>
+  <p>No necesitas saber programar para seguir esta clase. Solo vas a copiar unos pocos comandos.</p>
+</section>
+
+<section id="como-funciona">
+  <h2>Cómo funciona</h2>
+  <p>La aplicación trabaja en cuatro pasos:</p>
+  <ol class="pasos">
+    <li><b>1. Ver</b>Toma una imagen de la cámara.</li>
+    <li><b>2. Ubicar</b>Encuentra la mano y marca 21 puntos sobre ella.</li>
+    <li><b>3. Leer</b>Decide si la mano es piedra, papel o tijera.</li>
+    <li><b>4. Jugar</b>Elige la suya, compara y dice quién ganó.</li>
+  </ol>
+
+  <h3>Paso 1: ver</h3>
+  <p>Un video es una serie de fotos seguidas. La aplicación le pide a la cámara una foto tras otra usando <strong>OpenCV</strong>, una herramienta para trabajar con imágenes.</p>
+
+  <h3>Paso 2: ubicar la mano</h3>
+  <p>Esta es la parte “inteligente”. Para la computadora una foto es solo una tabla enorme de números; en ningún lugar dice “mano”. Usamos <strong>MediaPipe</strong>, una herramienta gratuita de Google que ya fue entrenada con miles de fotos de manos. Nadie le escribió reglas: aprendió de ejemplos. Nosotros le damos la imagen y ella nos devuelve la posición de 21 puntos de la mano, numerados del 0 al 20.</p>
+  <p>El punto 0 es la muñeca y cada dedo tiene cuatro puntos. El modelo no sabe nada de juegos: solo dice dónde está cada punto.</p>
+
+  <h3>Paso 3: leer la jugada</h3>
+  <p>Primero se revisa, dedo por dedo, si está levantado. La regla es comparar dos distancias:</p>
+  <p><strong>Un dedo está levantado si su punta está más lejos de la muñeca que su nudillo del medio.</strong></p>
+  <p>Con eso, reconocer la jugada es una tabla de tres filas:</p>
+  <table>
+    <tr><th>Jugada</th><th>Índice</th><th>Medio</th><th>Anular</th><th>Meñique</th></tr>
+    <tr><td><strong>Piedra</strong></td><td>doblado</td><td>doblado</td><td>doblado</td><td>doblado</td></tr>
+    <tr><td><strong>Papel</strong></td><td>levantado</td><td>levantado</td><td>levantado</td><td>levantado</td></tr>
+    <tr><td><strong>Tijera</strong></td><td>levantado</td><td>levantado</td><td>doblado</td><td>doblado</td></tr>
+  </table>
+  <p>El pulgar no se toma en cuenta: así la regla es más simple y falla menos. Cualquier otra combinación no es una jugada y se ignora.</p>
+
+  <h3>Paso 4: jugar</h3>
+  <p>La computadora elige su jugada <strong>al azar</strong>, como tirar un dado de tres caras, justo cuando empieza la cuenta. Después compara las dos jugadas con otra tabla sencilla:</p>
+  <ul>
+    <li>Piedra rompe tijera.</li>
+    <li>Tijera corta papel.</li>
+    <li>Papel envuelve piedra.</li>
+    <li>Si las dos son iguales, es empate.</li>
+  </ul>
+  <p>En el programa, esa tabla se ve así:</p>
+<pre><code>BEATS = {"piedra": "tijera", "tijera": "papel", "papel": "piedra"}
+
+if jugador == computadora:
+    resultado = "empate"
+elif BEATS[jugador] == computadora:
+    resultado = "gana el jugador"</code></pre>
+
+  <h3>Cómo es una ronda</h3>
+  <ol>
+    <li><strong>Puño:</strong> mantienes la mano cerrada medio segundo y empieza la ronda.</li>
+    <li><strong>Yan, ken, po:</strong> la computadora cuenta en voz alta y en la pantalla.</li>
+    <li><strong>Lectura:</strong> justo después de «po» mira tu mano durante medio segundo y se queda con la jugada que más vio.</li>
+    <li><strong>Resultado:</strong> dice qué sacó, quién ganó y suma al marcador.</li>
+  </ol>
+</section>
+
+<section id="instalar">
+  <h2>Instalar en Windows</h2>
+  <p>Necesitas una computadora con Windows 10 u 11, cámara web, parlantes o audífonos, e internet para las descargas. La instalación se hace una sola vez. Si ya instalaste Python para otra clase, empieza en el paso 2.</p>
+
+  <ol class="guia">
+    <li><strong>Instala Python</strong>
+      Entra a <a href="https://www.python.org/downloads/windows/">python.org/downloads/windows</a> y descarga el instalador de Python 3.12 para Windows de 64 bits.
+      <div class="aviso">Al abrir el instalador, <strong>marca la casilla “Add python.exe to PATH”</strong> antes de presionar “Install Now”. Si no la marcas, los siguientes pasos no van a funcionar.</div>
+    </li>
+    <li><strong>Descarga la aplicación</strong>
+      Descarga el archivo <a href="https://github.com/ollerenac-uni/yan-ken-po/archive/refs/heads/main.zip">yan-ken-po (ZIP)</a>. Luego haz clic derecho sobre el archivo descargado, elige “Extraer todo…” y guarda la carpeta en un lugar fácil de encontrar, por ejemplo el Escritorio.
+    </li>
+    <li><strong>Abre una terminal dentro de la carpeta</strong>
+      Entra a la carpeta extraída hasta ver el archivo <code>yankenpo.py</code>. Haz clic en la barra de dirección de la ventana, escribe <code>cmd</code> y presiona Enter. Se abre una ventana negra: esa es la terminal.
+    </li>
+    <li><strong>Crea un espacio propio para la aplicación</strong>
+      Copia este comando, pégalo en la terminal y presiona Enter.
+<pre><code>python -m venv .venv</code></pre>
+    </li>
+    <li><strong>Instala las herramientas</strong>
+      Este comando descarga MediaPipe y OpenCV. Puede tardar varios minutos; espera hasta que la terminal vuelva a dejarte escribir.
+<pre><code>.venv\Scripts\python -m pip install -r requirements.txt</code></pre>
+    </li>
+  </ol>
+</section>
+
+<section id="correr">
+  <h2>Cómo jugar</h2>
+  <p>Con la terminal abierta dentro de la carpeta, escribe:</p>
+<pre><code>.venv\Scripts\python yankenpo.py</code></pre>
+  <p>Se abre una ventana con el video de tu cámara. Ahora:</p>
+  <ul>
+    <li>Muestra el <strong>puño</strong> y mantenlo medio segundo. Empieza la cuenta.</li>
+    <li>La pantalla muestra <strong>YAN</strong>, <strong>KEN</strong> y <strong>PO</strong>. En PO saca tu jugada y mantenla un momento.</li>
+    <li>La computadora dice qué sacó y quién ganó. Abajo ves el marcador.</li>
+    <li>Para otra ronda, vuelve a mostrar el puño.</li>
+    <li>Para salir, haz clic en la ventana del video y presiona la tecla <code>q</code>.</li>
+  </ul>
+
+  <h3>Consejos para que lea bien tu mano</h3>
+  <ul>
+    <li>Busca buena luz de frente.</li>
+    <li>Muestra la mano completa, con la palma o el dorso hacia la cámara, a unos 40 a 60 centímetros.</li>
+    <li>Para tijera, separa bien el índice y el medio, y dobla bien los otros dos.</li>
+    <li>Abajo a la izquierda dice <em>Veo:</em> con la jugada que está reconociendo. Úsalo para practicar.</li>
+  </ul>
+
+  <h3>Opciones</h3>
+  <table>
+    <tr><th>Opción</th><th>Qué hace</th></tr>
+    <tr><td><code>--camera 1</code></td><td>Usa otra cámara, si tienes más de una.</td></tr>
+    <tr><td><code>--mute</code></td><td>Juega sin voz; solo muestra el resultado.</td></tr>
+  </table>
+
+  <h3>Si algo no funciona</h3>
+  <table>
+    <tr><th>Lo que ves</th><th>Qué hacer</th></tr>
+    <tr><td>“python no se reconoce como un comando…”</td><td>Faltó marcar “Add python.exe to PATH”. Vuelve a abrir el instalador de Python, elige “Modify” y marca esa opción. Luego cierra la terminal y ábrela de nuevo.</td></tr>
+    <tr><td>“No se pudo abrir la cámara”</td><td>Cierra otros programas que usen la cámara (Zoom, Meet, Teams). Si tienes dos cámaras, prueba con <code>--camera 1</code>.</td></tr>
+    <tr><td>No empieza la cuenta</td><td>Mira qué dice <em>Veo:</em>. Debe decir “piedra” durante medio segundo. Cierra bien la mano y acércala a la cámara.</td></tr>
+    <tr><td>Dice “No vi tu jugada”</td><td>Sacaste la mano del cuadro o hiciste una forma que no es ninguna de las tres. Mantén la jugada quieta un momento después de PO.</td></tr>
+    <tr><td>Se ve el resultado pero no se escucha</td><td>Revisa el volumen y que el parlante correcto esté seleccionado.</td></tr>
+    <tr><td>La voz llega tarde</td><td>En Windows la voz puede demorar cerca de un segundo. Guíate por las palabras de la pantalla.</td></tr>
+    <tr><td>Error que menciona “DLL load failed”</td><td>Instala “Microsoft Visual C++ Redistributable” desde la página de Microsoft y vuelve a intentarlo.</td></tr>
+  </table>
+</section>
+
+<section id="aplicaciones">
+  <h2>Qué más se puede hacer con esto</h2>
+  <p>El modelo es el mismo de siempre. Lo que cambia son las reglas que escribimos encima de los 21 puntos:</p>
+  <div class="tarjetas">
+    <div><b>Más jugadas</b>Agregar lagarto y Spock, con nuevas reglas de dedos y de quién gana.</div>
+    <div><b>Dos jugadores</b>Leer dos manos a la vez y que la computadora haga de árbitro.</div>
+    <div><b>Torneo</b>Jugar al mejor de cinco y anunciar al campeón.</div>
+    <div><b>Adivinar tu patrón</b>Que la computadora aprenda qué sueles sacar y te gane más seguido.</div>
+    <div><b>Mano robótica</b>Un robot que saca su jugada de verdad, conectado a una placa como Arduino.</div>
+    <div><b>Juegos para niños</b>Aprender números y formas mostrando las manos.</div>
+    <div><b>Control por gestos</b>Puño para pausar un video, palma para seguir.</div>
+    <div><b>Lengua de señas</b>Reconocer letras con reglas parecidas.</div>
+  </div>
+
+  <h3>Retos para practicar</h3>
+  <p>Abre <code>yankenpo.py</code> con el Bloc de notas y prueba estos cambios, del más fácil al más difícil:</p>
+  <ol>
+    <li><strong>Cambia los tiempos.</strong> Busca <code>RESULT_SECONDS</code> y <code>BEAT</code> y prueba con otros valores. ¿Cómo cambia el ritmo del juego?</li>
+    <li><strong>Cambia lo que dice.</strong> Busca “ganaste” y “gané yo” y pon tus propias frases.</li>
+    <li><strong>Haz trampa.</strong> Modifica el programa para que la computadora elija <em>después</em> de ver tu mano y gane siempre. ¿Qué línea tuviste que mover?</li>
+    <li><strong>Agrega una jugada.</strong> ¿Qué combinación de dedos usarías para una cuarta jugada, y a quién le ganaría?</li>
+  </ol>
+</section>
+
+<footer>
+  <p>El código está en <a href="https://github.com/ollerenac-uni/yan-ken-po">github.com/ollerenac-uni/yan-ken-po</a>. Usa <a href="https://ai.google.dev/edge/mediapipe/solutions/vision/hand_landmarker">MediaPipe Hand Landmarker</a> de Google y <a href="https://opencv.org/">OpenCV</a>.</p>
+</footer>
+
+</main>
+</body>
+</html>
