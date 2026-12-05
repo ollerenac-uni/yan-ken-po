@@ -5,7 +5,11 @@ Piedra, papel o tijera contra la computadora, usando solo la cámara. Muestras e
 - Clase paso a paso: https://ollerenac-uni.github.io/yan-ken-po/
 - Diapositivas: https://ollerenac-uni.github.io/yan-ken-po/slides/
 
-## Instalación rápida en Windows
+## Atajo en Windows
+
+Si ya preparaste tu computadora con el [preparador](https://ollerenac-uni.github.io/vision-por-computadora/) (se hace una sola vez y sirve para todos los experimentos), descarga el [ZIP del proyecto](https://github.com/ollerenac-uni/yan-ken-po/archive/refs/heads/main.zip), extráelo y haz doble clic en `correr.bat`.
+
+## Instalación paso a paso en Windows
 
 Necesitas Windows 10 u 11, cámara web y parlantes.
 
